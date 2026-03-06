@@ -1,6 +1,6 @@
 package edu.kis.powp.jobs2d;
 
-import java.awt.EventQueue;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -13,6 +13,7 @@ import edu.kis.powp.jobs2d.drivers.adapter.DriverToDrawerAdapter;
 import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
 import edu.kis.powp.jobs2d.events.SelectChangeVisibleOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureOptionListener;
+import edu.kis.powp.jobs2d.features.CustomizableLine;
 import edu.kis.powp.jobs2d.features.DrawerFeature;
 import edu.kis.powp.jobs2d.features.DriverFeature;
 
@@ -47,6 +48,9 @@ public class TestJobs2dPatterns {
 
         Job2dDriver lineDriver = new LineDrawerAdapter(DrawerFeature.getDrawerController(), LineFactory.getSpecialLine());
         DriverFeature.addDriver("Special Line Drawer", lineDriver);
+
+        Job2dDriver customizableLine = new LineDrawerAdapter(DrawerFeature.getDrawerController(), new CustomizableLine(Color.RED, 10.5f, false));
+        DriverFeature.addDriver("Customizable Line Drawer", customizableLine);
 
 		DriverFeature.updateDriverInfo();
 	}
