@@ -8,11 +8,11 @@ import edu.kis.powp.jobs2d.Job2dDriver;
 /**
  * driver adapter to drawer with several bugs.
  */
-public class MyAdapter extends DrawPanelController implements Job2dDriver {
+public class DriverToDrawerAdapter extends DrawPanelController implements Job2dDriver {
 	private int startX = 0, startY = 0;
 	private DrawPanelController controller;
 
-	public MyAdapter(DrawPanelController controller) {
+	public DriverToDrawerAdapter(DrawPanelController controller) {
 		this.controller = controller;
 	}
 
@@ -34,6 +34,6 @@ public class MyAdapter extends DrawPanelController implements Job2dDriver {
 
 	@Override
 	public String toString() {
-		return "@Q!$!@$!#@$(*#@&Q(%^*#@";
+		return "DriverToDrawerAdapter";
 	}
 }
