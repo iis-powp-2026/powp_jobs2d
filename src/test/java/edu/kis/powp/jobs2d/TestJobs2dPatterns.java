@@ -44,7 +44,10 @@ public class TestJobs2dPatterns {
 
 		Job2dDriver testDriver = new DriverToDrawerAdapter(DrawerFeature.getDrawerController());
 		DriverFeature.addDriver("Buggy Simulator", testDriver);
-        
+
+        Job2dDriver lineDriver = new LineDrawerAdapter(DrawerFeature.getDrawerController(), LineFactory.getSpecialLine());
+        DriverFeature.addDriver("Special Line Drawer", lineDriver);
+
 		DriverFeature.updateDriverInfo();
 	}
 
