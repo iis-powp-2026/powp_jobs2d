@@ -48,7 +48,7 @@ public class TestJobs2dPatterns {
 		DriverFeature.getDriverManager().setCurrentDriver(loggerDriver);
 
 		Job2dDriver testDriver = new DrawerDriverAdapter(DrawerFeature.getDrawerController());
-		DriverFeature.addDriver("Test Driver", testDriver);
+		DriverFeature.addDriver("Drawer Adapter", testDriver);
 
 		DriverFeature.updateDriverInfo();
 	}
