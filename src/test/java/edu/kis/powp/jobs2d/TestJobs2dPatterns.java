@@ -7,8 +7,10 @@ import java.util.logging.Logger;
 
 import edu.kis.legacy.drawer.panel.DefaultDrawerFrame;
 import edu.kis.legacy.drawer.panel.DrawPanelController;
+import edu.kis.legacy.drawer.shape.LineFactory;
 import edu.kis.powp.appbase.Application;
 import edu.kis.powp.jobs2d.drivers.adapter.DrawerAdapter;
+import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
 import edu.kis.powp.jobs2d.events.SelectChangeVisibleOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureOptionListener;
 import edu.kis.powp.jobs2d.features.DrawerFeature;
@@ -42,6 +44,15 @@ public class TestJobs2dPatterns {
 
 		Job2dDriver testDriver = new DrawerAdapter();
 		DriverFeature.addDriver("Drawer Adapter", testDriver);
+
+		Job2dDriver basicLineDriver = new LineDrawerAdapter(LineFactory::getBasicLine, "Drawer Adapter - Basic Line");
+		DriverFeature.addDriver("Drawer Adapter - Basic Line", basicLineDriver);
+
+		Job2dDriver dottedLineDriver = new LineDrawerAdapter(LineFactory::getDottedLine, "Drawer Adapter - Dotted Line");
+		DriverFeature.addDriver("Drawer Adapter - Dotted Line", dottedLineDriver);
+
+		Job2dDriver specialLineDriver = new LineDrawerAdapter(LineFactory::getSpecialLine, "Drawer Adapter - Special Line");
+		DriverFeature.addDriver("Drawer Adapter - Special Line", specialLineDriver);
 
 		DriverFeature.updateDriverInfo();
 	}
