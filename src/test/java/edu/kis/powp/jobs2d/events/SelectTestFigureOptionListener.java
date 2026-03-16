@@ -15,7 +15,7 @@ public class SelectTestFigureOptionListener implements ActionListener {
 	public static final String FIGURE_JOE_1 = "Figure Joe 1";
     public static final String FIGURE_JOE_2 = "Figure Joe 2";
 
-	private DriverManager driverManager;
+	private final DriverManager driverManager;
     private final Map<String, Consumer<Job2dDriver>> figureScripts = new LinkedHashMap<>();	
 
     public SelectTestFigureOptionListener(DriverManager driverManager) {
