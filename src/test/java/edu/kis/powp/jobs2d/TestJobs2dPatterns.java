@@ -8,6 +8,8 @@ import java.util.logging.Logger;
 import edu.kis.legacy.drawer.panel.DefaultDrawerFrame;
 import edu.kis.legacy.drawer.panel.DrawPanelController;
 import edu.kis.powp.appbase.Application;
+import edu.kis.powp.jobs2d.command.ComplexCommand;
+import edu.kis.powp.jobs2d.command.ComplexCommandFactory;
 import edu.kis.powp.jobs2d.drivers.adapter.DrawPanelAdapter;
 import edu.kis.powp.jobs2d.drivers.adapter.FiguresJaneAdapter;
 import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
@@ -37,6 +39,15 @@ public class TestJobs2dPatterns {
 		application.addTest("Figure Joe 2", selectTestFigureOptionListener2);
 		application.addTest("Figure Jane", (e) -> {
 			FiguresJane.figureScript(new FiguresJaneAdapter());});
+
+		application.addTest("Rectangle", (e) -> {
+			ComplexCommand command = ComplexCommandFactory.createRectangle(-50, -50, 100, 100);
+			command.execute(DriverFeature.getDriverManager().getCurrentDriver());
+		});
+		application.addTest("Triangle", (e) -> {
+			ComplexCommand command = ComplexCommandFactory.createTriangle(0, -50, 50, 50, -50, 50);
+			command.execute(DriverFeature.getDriverManager().getCurrentDriver());
+		});
 
 	}
 
