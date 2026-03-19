@@ -4,6 +4,7 @@ package edu.kis.powp.jobs2d.command;
 public class FigureFactory {
 
     public static ComplexCommand getRectangle(int x, int y, int width, int height) {
+
         return new ComplexCommandBuilder()
                 .addCommand(new SetPositionCommand(x, y))
                 .addCommand(new OperateToCommand(x + width, y))
@@ -14,6 +15,7 @@ public class FigureFactory {
     }
 
     public static ComplexCommand getTriangle() {
+
         return new ComplexCommandBuilder()
                 .addCommand(new SetPositionCommand(0, -50))
                 .addCommand(new OperateToCommand(50, 50))
