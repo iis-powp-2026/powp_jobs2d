@@ -5,11 +5,10 @@ import java.awt.event.ActionEvent;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import edu.kis.legacy.drawer.panel.DefaultDrawerFrame;
-import edu.kis.legacy.drawer.panel.DrawPanelController;
+import edu.kis.legacy.drawer.shape.LineFactory;
 import edu.kis.powp.appbase.Application;
-import edu.kis.powp.jobs2d.drivers.adapter.MyAdapter;
-import edu.kis.powp.jobs2d.events.SelectChangeVisibleOptionListener;
+import edu.kis.powp.jobs2d.drivers.adapter.DriverToPanelAdapter;
+import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
 import edu.kis.powp.jobs2d.events.SelectTestFigureOptionListener;
 import edu.kis.powp.jobs2d.features.DrawerFeature;
 import edu.kis.powp.jobs2d.features.DriverFeature;
@@ -23,10 +22,19 @@ public class TestJobs2dPatterns {
 	 * @param application Application context.
 	 */
 	private static void setupPresetTests(Application application) {
-		SelectTestFigureOptionListener selectTestFigureOptionListener = new SelectTestFigureOptionListener(
-				DriverFeature.getDriverManager());
+		SelectTestFigureOptionListener figure1Listener = new SelectTestFigureOptionListener(
+				DriverFeature.getDriverManager(), 1);
 
-		application.addTest("Figure Joe 1", selectTestFigureOptionListener);
+		SelectTestFigureOptionListener figure2Listener = new SelectTestFigureOptionListener(
+				DriverFeature.getDriverManager(), 2);
+
+		application.addTest("Figure Joe 1", figure1Listener);
+		application.addTest("Figure Joe 2", figure2Listener);
+
+		application.addTest("Figure Jane demo", (ActionEvent e) -> {
+			edu.kis.powp.jobs2d.drivers.adapter.AbstractDriverAdapter adapter = new edu.kis.powp.jobs2d.drivers.adapter.AbstractDriverAdapter();
+			edu.kis.powp.jobs2d.magicpresets.FiguresJane.figureScript(adapter);
+		});
 	}
 
 	/**
@@ -39,23 +47,18 @@ public class TestJobs2dPatterns {
 		DriverFeature.addDriver("Logger Driver", loggerDriver);
 		DriverFeature.getDriverManager().setCurrentDriver(loggerDriver);
 
-		Job2dDriver testDriver = new MyAdapter();
+		Job2dDriver testDriver = new DriverToPanelAdapter(DrawerFeature.getDrawerController());
 		DriverFeature.addDriver("Buggy Simulator", testDriver);
+
+		Job2dDriver basicLineAdapter = new LineDrawerAdapter(LineFactory::getBasicLine);
+		DriverFeature.addDriver("Line Adapter - Basic", basicLineAdapter);
+		
+		Job2dDriver specialLineAdapter = new LineDrawerAdapter(LineFactory::getSpecialLine);
+		DriverFeature.addDriver("Line Adapter - Special", specialLineAdapter);
 
 		DriverFeature.updateDriverInfo();
 	}
-
-	/**
-	 * Auxiliary routines to enable using Buggy Simulator.
-	 * 
-	 * @param application Application context.
-	 */
-	private static void setupDefaultDrawerVisibilityManagement(Application application) {
-		DefaultDrawerFrame defaultDrawerWindow = DefaultDrawerFrame.getDefaultDrawerFrame();
-		application.addComponentMenuElementWithCheckBox(DrawPanelController.class, "Default Drawer Visibility",
-				new SelectChangeVisibleOptionListener(defaultDrawerWindow), true);
-		defaultDrawerWindow.setVisible(true);
-	}
+	
 
 	/**
 	 * Setup menu for adjusting logging settings.
@@ -83,7 +86,6 @@ public class TestJobs2dPatterns {
 			public void run() {
 				Application app = new Application("2d jobs Visio");
 				DrawerFeature.setupDrawerPlugin(app);
-				setupDefaultDrawerVisibilityManagement(app);
 
 				DriverFeature.setupDriverPlugin(app);
 				setupDrivers(app);

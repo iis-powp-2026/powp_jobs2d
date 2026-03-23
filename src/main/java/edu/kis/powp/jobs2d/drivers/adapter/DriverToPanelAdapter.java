@@ -5,14 +5,17 @@ import edu.kis.legacy.drawer.shape.ILine;
 import edu.kis.legacy.drawer.shape.LineFactory;
 import edu.kis.powp.jobs2d.Job2dDriver;
 
+import java.util.Objects;
+
 /**
  * driver adapter to drawer with several bugs.
  */
-public class MyAdapter extends DrawPanelController implements Job2dDriver {
+public class DriverToPanelAdapter implements Job2dDriver {
 	private int startX = 0, startY = 0;
+	private final DrawPanelController drawerController;
 
-	public MyAdapter() {
-		super();
+	public DriverToPanelAdapter(DrawPanelController drawerController) {
+		this.drawerController = Objects.requireNonNull(drawerController);
 	}
 
 	@Override
@@ -27,11 +30,13 @@ public class MyAdapter extends DrawPanelController implements Job2dDriver {
 		line.setStartCoordinates(this.startX, this.startY);
 		line.setEndCoordinates(x, y);
 
-		drawLine(line);
+		drawerController.drawLine(line);
+		this.startX = x;
+		this.startY = y;
 	}
 
 	@Override
 	public String toString() {
-		return "@Q!$!@$!#@$(*#@&Q(%^*#@";
+		return "DriverToPanelAdapter";
 	}
 }
