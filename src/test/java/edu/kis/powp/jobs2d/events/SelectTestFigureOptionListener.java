@@ -31,13 +31,13 @@ public class SelectTestFigureOptionListener implements ActionListener {
 			}
 			case "Circle": {
 				Job2dDriver driver = driverManager.getCurrentDriver();
-				DriverCommand command = CircleFactory.create(driver, 0, 0, 50);
+				DriverCommand command = CircleFactory.create(driver, 0, 0, 100);
 				command.execute();
 				break;
 			}
 			case "Rectangle": {
 				Job2dDriver driver = driverManager.getCurrentDriver();
-				DriverCommand command = RectangleFactory.create(driver, 0, 0, 50, 50);
+				DriverCommand command = RectangleFactory.create(driver, -100, -100, 200, 200);
 				command.execute();
 				break;
 			}
