@@ -17,6 +17,11 @@ public class SetPositionCommand extends DriverCommand
     @Override
     public void execute()
     {
+        if(driver == null)
+        {
+            throw new IllegalArgumentException("Driver cannot be null");
+        }
+
         driver.setPosition(x, y);
     }
 }
