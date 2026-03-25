@@ -25,19 +25,12 @@ public class TestJobs2dPatterns {
 	 * @param application Application context.
 	 */
 	private static void setupPresetTests(Application application) {
-		SelectTestFigureOptionListener selectTestFigureOptionListener1 = new SelectTestFigureOptionListener(
-				DriverFeature.getDriverManager(), 0
-		);
-		SelectTestFigureOptionListener selectTestFigureOptionListener2 = new SelectTestFigureOptionListener(
-				DriverFeature.getDriverManager(), 1
-		);
-		SelectTestFigureOptionListener selectTestFigureOptionListener3 = new SelectTestFigureOptionListener(
-				DriverFeature.getDriverManager(), 2
-		);
+		application.addTest("Figure Joe 1", new SelectTestFigureOptionListener(DriverFeature.getDriverManager(), 0));
+		application.addTest("Figure Joe 2", new SelectTestFigureOptionListener(DriverFeature.getDriverManager(), 1));
+		application.addTest("Figure Jane 1", new SelectTestFigureOptionListener(DriverFeature.getDriverManager(), 2));
 
-		application.addTest("Figure Joe 1", selectTestFigureOptionListener1);
-		application.addTest("Figure Joe 2", selectTestFigureOptionListener2);
-		application.addTest("Figure Jane 1", selectTestFigureOptionListener3);
+		application.addTest("Factory Rectangle", new SelectTestFigureOptionListener(DriverFeature.getDriverManager(), 3));
+		application.addTest("Factory Triangle", new SelectTestFigureOptionListener(DriverFeature.getDriverManager(), 4));
 	}
 
 	/**

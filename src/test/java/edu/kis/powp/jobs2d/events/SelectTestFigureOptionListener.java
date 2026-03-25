@@ -4,6 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
 
+import edu.kis.powp.jobs2d.command.CommandShapesFactory;
 import edu.kis.powp.jobs2d.drivers.DriverManager;
 import edu.kis.powp.jobs2d.drivers.adapter.AbstractDriverAdapter;
 import edu.kis.powp.jobs2d.magicpresets.FiguresJane;
@@ -16,7 +17,9 @@ public class SelectTestFigureOptionListener implements ActionListener {
 	private final List<Runnable> figures = List.of(
 		() -> FiguresJoe.figureScript1(driverManager.getCurrentDriver()),
 		() -> FiguresJoe.figureScript2(driverManager.getCurrentDriver()),
-		() -> FiguresJane.figureScript(new AbstractDriverAdapter())
+		() -> FiguresJane.figureScript(new AbstractDriverAdapter()),
+		() -> CommandShapesFactory.getRectangle(driverManager.getCurrentDriver(), 10, 10, 200, 100).execute(),
+		() -> CommandShapesFactory.getTriangle(driverManager.getCurrentDriver(), -50, -50, 200, 100, 150, 200).execute()
 	);
 
 	public SelectTestFigureOptionListener(DriverManager driverManager) {
