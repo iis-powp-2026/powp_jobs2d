@@ -8,7 +8,7 @@ public abstract class DriverCommand
 
     public DriverCommand(Job2dDriver driver)
     {
-        setDriver(driver);
+        this.driver = driver;
     }
 
     public void setDriver(Job2dDriver driver)
