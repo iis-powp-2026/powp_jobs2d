@@ -8,11 +8,14 @@ import java.util.logging.Logger;
 import edu.kis.legacy.drawer.panel.DefaultDrawerFrame;
 import edu.kis.legacy.drawer.panel.DrawPanelController;
 import edu.kis.powp.appbase.Application;
-import edu.kis.powp.jobs2d.drivers.adapter.MyAdapter;
+import edu.kis.powp.jobs2d.drivers.adapter.DriverToDrawerAdapter;
+import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
 import edu.kis.powp.jobs2d.events.SelectChangeVisibleOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureOptionListener;
 import edu.kis.powp.jobs2d.features.DrawerFeature;
 import edu.kis.powp.jobs2d.features.DriverFeature;
+import edu.kis.powp.jobs2d.features.LineTypeFeature;
+import edu.kis.legacy.drawer.shape.LineFactory;
 
 public class TestJobs2dPatterns {
 	private final static Logger logger = Logger.getLogger(Logger.GLOBAL_LOGGER_NAME);
@@ -26,7 +29,11 @@ public class TestJobs2dPatterns {
 		SelectTestFigureOptionListener selectTestFigureOptionListener = new SelectTestFigureOptionListener(
 				DriverFeature.getDriverManager());
 
-		application.addTest("Figure Joe 1", selectTestFigureOptionListener);
+		application.addTest(selectTestFigureOptionListener.FIGURE_JOE_1, selectTestFigureOptionListener);
+		application.addTest(selectTestFigureOptionListener.FIGURE_JOE_2, selectTestFigureOptionListener);
+		application.addTest(selectTestFigureOptionListener.FIGURE_JANE, selectTestFigureOptionListener);
+		application.addTest(selectTestFigureOptionListener.RECTANGLE_FIGURE, selectTestFigureOptionListener);
+		application.addTest(selectTestFigureOptionListener.CIRCLE_FIGURE, selectTestFigureOptionListener);
 	}
 
 	/**
@@ -39,12 +46,23 @@ public class TestJobs2dPatterns {
 		DriverFeature.addDriver("Logger Driver", loggerDriver);
 		DriverFeature.getDriverManager().setCurrentDriver(loggerDriver);
 
-		Job2dDriver testDriver = new MyAdapter();
-		DriverFeature.addDriver("Buggy Simulator", testDriver);
+		Job2dDriver testDriver = new DriverToDrawerAdapter(DrawerFeature.getDrawerController());
+		DriverFeature.addDriver("Drawer Driver", testDriver);
+
+		Job2dDriver testLineDriver = new LineDrawerAdapter();
+		DriverFeature.addDriver("Line Drawer Driver", testLineDriver);
+
 
 		DriverFeature.updateDriverInfo();
 	}
 
+	private static void setupLineTypes(Application application){
+		LineTypeFeature.setupLinePlugin(application);
+		LineTypeFeature.addLineType("Basic Line", "basic", LineFactory::getBasicLine);
+		LineTypeFeature.addLineType("Dotted Line","dotted", LineFactory::getDottedLine);
+		LineTypeFeature.addLineType("Special Line", "special", LineFactory::getSpecialLine);
+		LineTypeFeature.setCurrentLineType("basic");
+	}
 	/**
 	 * Auxiliary routines to enable using Buggy Simulator.
 	 * 
@@ -54,7 +72,7 @@ public class TestJobs2dPatterns {
 		DefaultDrawerFrame defaultDrawerWindow = DefaultDrawerFrame.getDefaultDrawerFrame();
 		application.addComponentMenuElementWithCheckBox(DrawPanelController.class, "Default Drawer Visibility",
 				new SelectChangeVisibleOptionListener(defaultDrawerWindow), true);
-		defaultDrawerWindow.setVisible(true);
+		defaultDrawerWindow.setVisible(false);
 	}
 
 	/**
@@ -87,6 +105,7 @@ public class TestJobs2dPatterns {
 
 				DriverFeature.setupDriverPlugin(app);
 				setupDrivers(app);
+				setupLineTypes(app);
 				setupPresetTests(app);
 				setupLogger(app);
 
