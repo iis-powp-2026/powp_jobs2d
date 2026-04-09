@@ -7,8 +7,8 @@ import java.util.ArrayList;
 
 public class ComplexCommand implements DriverCommand {
 
-    public List<DriverCommand> commands = new ArrayList<>();
-
+    private final List<DriverCommand> commands = new ArrayList<>();
+    
     public ComplexCommand addCommand(DriverCommand cmd) {
         if (cmd != null){
             commands.add(cmd);

@@ -6,7 +6,7 @@ import edu.kis.powp.jobs2d.drivers.command.DriverCommand;
 import edu.kis.powp.jobs2d.drivers.command.OperateToCommand;
 import edu.kis.powp.jobs2d.drivers.command.SetPositionCommand;
 
-public class RectangleFabric {
+public class RectangleFactory {
     public static DriverCommand create(Job2dDriver driver, int x, int y, int width, int height){
         return new ComplexCommand()
         .addCommand(new SetPositionCommand(driver, x, y))

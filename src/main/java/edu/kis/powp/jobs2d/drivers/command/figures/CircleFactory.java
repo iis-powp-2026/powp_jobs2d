@@ -6,7 +6,7 @@ import edu.kis.powp.jobs2d.drivers.command.DriverCommand;
 import edu.kis.powp.jobs2d.drivers.command.OperateToCommand;
 import edu.kis.powp.jobs2d.drivers.command.SetPositionCommand;
 
-public class CircleFabric {
+public class CircleFactory {
 
     private static final int SEGMENTS_NUMBER = 32;
     

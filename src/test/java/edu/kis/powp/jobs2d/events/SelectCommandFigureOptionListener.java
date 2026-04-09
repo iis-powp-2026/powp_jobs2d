@@ -6,8 +6,8 @@ import java.awt.event.ActionListener;
 import edu.kis.powp.jobs2d.Job2dDriver;
 import edu.kis.powp.jobs2d.drivers.DriverManager;
 import edu.kis.powp.jobs2d.drivers.command.DriverCommand;
-import edu.kis.powp.jobs2d.drivers.command.figures.CircleFabric;
-import edu.kis.powp.jobs2d.drivers.command.figures.RectangleFabric;
+import edu.kis.powp.jobs2d.drivers.command.figures.CircleFactory;
+import edu.kis.powp.jobs2d.drivers.command.figures.RectangleFactory;
 
 public class SelectCommandFigureOptionListener implements ActionListener {
 
@@ -27,10 +27,10 @@ public class SelectCommandFigureOptionListener implements ActionListener {
 
         switch (e.getActionCommand()) {
             case FIGURE_RECTANGLE:
-                command = RectangleFabric.create(driver, 100, 100, 200, 120);
+                command = RectangleFactory.create(driver, 30, 30, 200, 120);
                 break;
             case FIGURE_CIRCLE:
-                command = CircleFabric.create(driver, 300, 220, 90);
+                command = CircleFactory.create(driver, 90, 90, 90);
                 break;
             default:
                 break;
