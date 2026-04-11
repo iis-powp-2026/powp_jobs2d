@@ -14,7 +14,7 @@ public class OperateToCommand implements DriverCommand {
     }
 
     @Override
-    public void exectue() {
+    public void execute() {
         driver.operateTo(x, y);
     }
 }

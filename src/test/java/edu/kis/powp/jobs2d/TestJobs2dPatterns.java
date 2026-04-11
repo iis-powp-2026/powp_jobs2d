@@ -9,6 +9,7 @@ import edu.kis.legacy.drawer.panel.DefaultDrawerFrame;
 import edu.kis.legacy.drawer.panel.DrawPanelController;
 import edu.kis.legacy.drawer.shape.LineFactory;
 import edu.kis.powp.appbase.Application;
+import edu.kis.powp.jobs2d.commands.ComplexCommand;
 import edu.kis.powp.jobs2d.commands.DriverCommand;
 import edu.kis.powp.jobs2d.commands.OperateToCommand;
 import edu.kis.powp.jobs2d.commands.SetPositionCommand;
@@ -22,6 +23,8 @@ import edu.kis.powp.jobs2d.features.DriverFeature;
 import edu.kis.powp.jobs2d.line.AdjustableLine;
 import edu.kis.powp.jobs2d.magicpresets.FiguresJane;
 import edu.kis.powp.jobs2d.magicpresets.FiguresJoe;
+
+import static edu.kis.powp.jobs2d.commands.ShapesFactory.*;
 
 public class TestJobs2dPatterns {
 	private final static Logger logger = Logger.getLogger(Logger.GLOBAL_LOGGER_NAME);
@@ -45,21 +48,18 @@ public class TestJobs2dPatterns {
             FiguresJoe.figureScript2(DriverFeature.getDriverManager().getCurrentDriver());
         });
 
-		application.addTest("Command Test", (ActionEvent e) -> {
-			Job2dDriver driver = DriverFeature.getDriverManager().getCurrentDriver();
+        application.addTest("ShapesFactory", (ActionEvent e) -> {
+            Job2dDriver current = DriverFeature.getDriverManager().getCurrentDriver();
 
-			DriverCommand start = new SetPositionCommand(-10, -10, driver);
-			DriverCommand line1 = new OperateToCommand(10, -10, driver);
-			DriverCommand line2 = new OperateToCommand(10, 10, driver);
-			DriverCommand line3 = new OperateToCommand(-10, 10, driver);
-			DriverCommand line4 = new OperateToCommand(-10, -10, driver);
+            ComplexCommand rectangle = createRectangle(current, 50, 50, 50, 50);
+            rectangle.execute();
 
-			start.exectue();
-			line1.exectue();
-			line2.exectue();
-			line3.exectue();
-			line4.exectue();
-		});
+            ComplexCommand triangle = createTriangle(current, 0, 0, 10, 0, 5, 50);
+            triangle.execute();
+
+            ComplexCommand circle = createCircle(current, 150, 150, 50);
+            circle.execute();
+        });
 	}
 
 	/**

@@ -14,7 +14,7 @@ public class SetPositionCommand implements DriverCommand{
     }
 
     @Override
-    public void exectue() {
+    public void execute() {
         driver.setPosition(x, y);
     }
 
