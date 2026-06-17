@@ -7,10 +7,14 @@ import java.util.logging.Logger;
 
 import edu.kis.legacy.drawer.panel.DefaultDrawerFrame;
 import edu.kis.legacy.drawer.panel.DrawPanelController;
+import edu.kis.legacy.drawer.shape.LineFactory;
 import edu.kis.powp.appbase.Application;
-import edu.kis.powp.jobs2d.drivers.adapter.MyAdapter;
+import edu.kis.powp.jobs2d.command.FigureFactory;
+import edu.kis.powp.jobs2d.drivers.adapter.Jobs2dDrawPanelAdapter;
+import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
 import edu.kis.powp.jobs2d.events.SelectChangeVisibleOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureOptionListener;
+import edu.kis.powp.jobs2d.events.SelectTestFigureOptionListener1;
 import edu.kis.powp.jobs2d.features.DrawerFeature;
 import edu.kis.powp.jobs2d.features.DriverFeature;
 
@@ -25,8 +29,19 @@ public class TestJobs2dPatterns {
 	private static void setupPresetTests(Application application) {
 		SelectTestFigureOptionListener selectTestFigureOptionListener = new SelectTestFigureOptionListener(
 				DriverFeature.getDriverManager());
+		SelectTestFigureOptionListener1 selectTestFigureOptionListener1 = new SelectTestFigureOptionListener1(
+				DriverFeature.getDriverManager());
 
 		application.addTest("Figure Joe 1", selectTestFigureOptionListener);
+		application.addTest("Figure Joe 2", selectTestFigureOptionListener1);
+		application.addTest("Rectangle", (ActionEvent e) -> {
+			FigureFactory.createRectangle(0, 0, 100, 50)
+					.execute(DriverFeature.getDriverManager().getCurrentDriver());
+		});
+		application.addTest("Triangle", (ActionEvent e) -> {
+			FigureFactory.createTriangle(0, 0, 100)
+					.execute(DriverFeature.getDriverManager().getCurrentDriver());
+		});
 	}
 
 	/**
@@ -37,11 +52,22 @@ public class TestJobs2dPatterns {
 	private static void setupDrivers(Application application) {
 		Job2dDriver loggerDriver = new LoggerDriver();
 		DriverFeature.addDriver("Logger Driver", loggerDriver);
-		DriverFeature.getDriverManager().setCurrentDriver(loggerDriver);
-
-		Job2dDriver testDriver = new MyAdapter();
+		Job2dDriver testDriver = new Jobs2dDrawPanelAdapter(DrawerFeature.getDrawerController());
 		DriverFeature.addDriver("Buggy Simulator", testDriver);
 
+		Job2dDriver specialLineDriver = new LineDrawerAdapter(
+				DrawerFeature.getDrawerController(),
+				LineFactory.getSpecialLine()
+		);
+		DriverFeature.addDriver("Special Line Simulator", specialLineDriver);
+
+		Job2dDriver dottedLineDriver = new LineDrawerAdapter(
+				DrawerFeature.getDrawerController(),
+				LineFactory.getDottedLine()
+		);
+		DriverFeature.addDriver("Dotted Line Simulator", dottedLineDriver);
+
+		DriverFeature.getDriverManager().setCurrentDriver(loggerDriver);
 		DriverFeature.updateDriverInfo();
 	}
 
@@ -83,7 +109,6 @@ public class TestJobs2dPatterns {
 			public void run() {
 				Application app = new Application("2d jobs Visio");
 				DrawerFeature.setupDrawerPlugin(app);
-				setupDefaultDrawerVisibilityManagement(app);
 
 				DriverFeature.setupDriverPlugin(app);
 				setupDrivers(app);
