@@ -13,7 +13,7 @@ import edu.kis.powp.jobs2d.events.SelectChangeVisibleOptionListener;
 import edu.kis.powp.jobs2d.events.SelectTestFigureOptionListener;
 import edu.kis.powp.jobs2d.features.DrawerFeature;
 import edu.kis.powp.jobs2d.features.DriverFeature;
-import edu.kis.powp.jobs2d.drivers.adapter.DrawerAdapter;
+import edu.kis.powp.jobs2d.drivers.adapter.DrawerDriverAdapter;
 import edu.kis.legacy.drawer.shape.LineFactory;
 import edu.kis.powp.jobs2d.drivers.adapter.LineDrawerAdapter;
 import edu.kis.powp.jobs2d.drivers.adapter.JaneAdapter;
@@ -52,19 +52,19 @@ public class TestJobs2dPatterns {
 		Job2dDriver testDriver = new MyAdapter();
 		DriverFeature.addDriver("Buggy Simulator", testDriver);
 
-		Job2dDriver drawerAdapter = new DrawerAdapter(
+		Job2dDriver drawerAdapter = new DrawerDriverAdapter(
 				DrawerFeature.getDrawerController()
 		);
-		DriverFeature.addDriver("Drawer Adapter", drawerAdapter);
+		DriverFeature.addDriver("Drawer Driver Adapter", drawerAdapter);
 
 		DriverFeature.addDriver(
 				"Basic Line Adapter",
-				new LineDrawerAdapter(LineFactory.getBasicLine())
+				new LineDrawerAdapter(DrawerFeature.getDrawerController(), LineFactory.getBasicLine())
 		);
 
 		DriverFeature.addDriver(
 				"Special Line Adapter",
-				new LineDrawerAdapter(LineFactory.getSpecialLine())
+				new LineDrawerAdapter(DrawerFeature.getDrawerController(), LineFactory.getSpecialLine())
 		);
 
 		DriverFeature.updateDriverInfo();
